@@ -81,51 +81,45 @@
 
 // Solution:
 
-let accounts = [];
+let accounts ={};
 
 function signup() {
     alert("SIGN UP");
     let name = prompt("Dkhel name:");
-     if (name === null || name === "exit") return;
+     if (name === null || name === "exit");
 
     if (name !== name.trim()) {
         alert("makhessch ikoun space f lbdaya oula lekher");
-        return;
     }
 
     if (name.length < 5) {
         alert("name dialek khess ikoun fih 3el aqal 5 caractères");
-        return;
     }
 
-    if (name.charAt(0).toUpperCase() + name.slice(2).toLowerCase()) {
-        alert("name khessou ibda b majuscule");
-        return;
-    }
+   if (!/^[A-Z][a-z]*(?: [A-Z][a-z]*)*$/.test(name)) {
+    alert("Name khessou ibda b majuscule");
+}
 
     let email = prompt("Dkhel email dialek:");
-    if (email === null || email === "exit") return;
+    if (email === null || email === "exit");
 
     if (email !== email.trim()) {
         alert("makhessch ikoun space f lbdaya oula lekher");
-        return;
     }
 
     email = email.toLowerCase();
 
     if (email.includes(" ")) {
         alert("email makhass ikoun fih spaces");
-        return;
     }
 
     if (email.length < 10) {
         alert("email khass ikoun fih 3la l aqal 10 caractères");
-        return;
     }
 
     if ((email.match(/@/g) || []).length !== 1) {
         alert("email khess ikoun fih ghir @ we7da");
-        return;
+        
     }
 
     if (accounts[email]) {
@@ -136,40 +130,39 @@ function signup() {
 
     let age = prompt("Dkhel l age dialek:");
 
-    if (age === null || age === "exit") return;
+    if (age === null || age === "exit");
 
     if (age.includes(" ")) {
         alert("Age makhess ikoun fih spaces");
-        return;
+       
     }
 
     if (!/^\d+$/.test(age)) {
         alert("age khess ikoun ghir arqam");
-        return;
+       
     }
 
     if (age.length === 0 || age.length >= 3) {
         alert("Age khess ikoun fih 1 oula 2 dial arqam");
-        return;
+       
     }
 
    let password = prompt("Dkhel password:");
 
-   if (password === null || password === "exit") return;
+   if (password === null || password === "exit");
 
     if (password !== password.trim()) {
         alert("makhessch ikoun space f lbdaya oula lekher");
-        return;
+     
     }
 
     if (password.includes(" ")) {
         alert("Password makhessch ikoun fih spaces");
-        return;
+        
     }
 
     if (!/[@#\-+*/]/.test(password)) {
         alert("Password khess ikoun fih au moins caratère spécial wa7ed");
-        return;
     }
 
     if (password.length < 7) {
@@ -179,47 +172,60 @@ function signup() {
    
     let passwConfirmé = prompt("Confirm your password:");
 
-    if (passwConfirmé === null || passwConfirmé === "exit") return;
+    if (passwConfirmé === null || passwConfirmé === "exit");
 
     if (passwConfirmé !== password) {
         alert("ur passwords are different");
-        return;
     }
 
-    accounts[name] = password;
-    alert("Account tcréa");
-}
+   accounts[email] = {
+    name: name,
+    age: age,
+    password: password,
+    balance: 1000};
+   alert("Account tcréa");}
 
 function login() {
     alert("LOGIN");
-    let name = prompt("Username:");
-    let password = prompt("Password:");
 
-    if (accounts[name] === password) {
+    let email = prompt("email:");
+    if (email === null || email === "exit") ;
+
+    email = email.toLowerCase();
+
+    let password = prompt("Password:");
+    if (password === null || password === "exit") ;
+
+    if (accounts[email] && accounts[email].password === password) {
         alert("Rak tloggiti");
-    } else {
+        bankMenu(email);
+    }
+    else {
         alert("Wa7ed men les accès dialek ghalet");
     }
 }
 
 function changePassword() {
     alert("Bdel password");
-    let name = prompt("name:");
+    let email = prompt("email:");
 
-    if (!accounts[username]) {
+     if (!accounts[email]) {
         alert("Had l account makayench");
         return;
     }
 
     let oldPass = prompt("Old password:");
+    if (oldPass === null || oldPass === "exit");
 
-    if (accounts[name] !== oldPass) {
+    if (accounts[email].password !== oldPass) {
         alert("Password incorrect");
         return;
     }
 
     let newPass = prompt("New password:");
-    accounts[name] = newPass;
+    if (newPass === null || newPass === "exit");
+
+    accounts[email].password = newPass;
 
     alert("Password modifié");
 }
@@ -246,5 +252,60 @@ function Menu() {
         }
     }
 }
+
+
+function bankMenu(email) {
+
+    while (true) {
+
+        alert("ur balance: " + accounts[email].balance + "mad");
+
+        let options = prompt(
+            "Bank services\n" +
+            "1) Logout\n" +
+            "2) Withdraw Money\n" +
+            "3) Deposit Money\n" +
+            "4) Take a Loan\n" +
+            "5) Invest\n" +
+            "6) History\n" +
+            "Khtar chi option:"
+        );
+
+        if (options === null || options === "exit");
+
+        if (options === "1") {
+            alert("u're logged out");        }
+
+        else if (options === "2") {
+
+            let amount = prompt("Bghiti dir retrait dial ch7al");
+
+            if (amount === null || amount === "exit");
+
+            amount = Number(amount);
+
+            if (isNaN(amount) || amount <= 0) {
+                alert("Invalide");
+            }
+
+            else if (amount > accounts[email].balance) {
+                alert("Flouss makafyach");
+            }
+
+            else {
+                accounts[email].balance = accounts[email].balance - amount;
+
+                alert("Retrait done");
+                alert("ur new balance is: " + accounts[email].balance + "mad");
+            }
+        }
+
+        else {
+            alert("Invalide");
+        }
+    }
+}
+
+
 
 Menu();
